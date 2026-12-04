@@ -94,9 +94,14 @@ export function BlockingBridge() {
         ))}
       </ol>
       <p className="mt-3 text-xs leading-6 text-text-muted">프레임보드 이미지는 당시 줄콘티를 바탕으로 재구성. Blender 이미지는 기존 블로킹에서 발췌.</p>
-      <Link to="?menu=workflow" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-        같은 컷의 영상 검토본 보기 <ArrowRight size={16} aria-hidden="true" />
-      </Link>
+      <div className="mt-2 flex flex-wrap items-center gap-x-5">
+        <Link to="?menu=conti" className="inline-flex min-h-11 items-center text-sm text-text-dim underline underline-offset-4 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          프레임보드 콘티로 돌아가기
+        </Link>
+        <Link to="?menu=workflow" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          같은 컷의 영상 검토본 보기 <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }

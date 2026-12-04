@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import groups from "./dokkaebiFrameboardCuts.json";
 
 export default function DokkaebiFrameboard() {
@@ -35,6 +36,29 @@ export default function DokkaebiFrameboard() {
         <h2 id="frameboard-heading" className="text-2xl font-semibold text-text">콘티</h2>
         <p className="mt-2 text-sm leading-6 text-text-dim">1부 줄콘티를 바탕으로 프레임보드에서 인물·공간·카메라 배치. 주요 장면 {total}컷.</p>
       </header>
+      <section aria-labelledby="frameboard-tool-heading" className="mb-10 grid items-start gap-5 border-b border-border pb-8 md:grid-cols-2 md:gap-8">
+        <div>
+          <h3 id="frameboard-tool-heading" className="text-xl font-semibold text-text">프레임보드 · 자체 제작 콘티 도구</h3>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-text-dim">
+            줄콘티에 적은 구도와 동선을 화면에서 바로 확인하기 위해 오프라인 3D 콘티 도구를 자체 제작했다.
+            탑뷰에서 인물·소품·카메라 위치를 잡고, 촬영 뷰에서 렌즈와 프레이밍을 확인한다.
+            카메라 무빙은 컷별로 키프레임을 설정하고, 잡은 구도는 콘티 보드에 저장해 이미지로 출력한다.
+          </p>
+          <Link to="?menu=03" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            S06C11 블로킹 보기 <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <figure>
+          <a href="dokkaebi/frameboard/workspace-s06c11.webp" target="_blank" rel="noopener noreferrer"
+            aria-label="프레임보드 S06C11 작업 화면 크게 보기 (새 탭)"
+            className="block overflow-hidden rounded-xl border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <img src="dokkaebi/frameboard/workspace-s06c11.webp" width={1800} height={1979} loading="lazy" decoding="async"
+              alt="프레임보드 실제 작업 화면. S06C11 카메라 뷰, 탑뷰 인물 배치, 50mm 렌즈 설정, 기립 무빙 키프레임과 하단 콘티 보드."
+              className="block h-auto w-full" />
+          </a>
+          <figcaption className="mt-2 text-xs leading-6 text-text-muted">S06C11 청장실 재회 · 촬영 뷰, 탑뷰, 카메라 키프레임과 하단 컷 목록 발췌</figcaption>
+        </figure>
+      </section>
       <div aria-label="장면 선택" className="mb-3 flex flex-wrap gap-2">
         {groups.map((g, i) => (
           <button key={g.id} type="button" onClick={() => choose(i)} aria-pressed={i === groupIndex}
@@ -94,25 +118,6 @@ export default function DokkaebiFrameboard() {
           </button>
         </div>
       </div>
-
-      <section aria-labelledby="frameboard-tool-heading" className="mt-12 border-t border-border pt-8">
-        <h3 id="frameboard-tool-heading" className="text-xl font-semibold text-text">프레임보드 · 자체 제작 콘티 도구</h3>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-text-dim">
-          줄콘티에 적은 구도와 동선을 화면에서 바로 확인하기 위해 오프라인 3D 콘티 도구를 자체 제작했다.
-          탑뷰에서 인물·소품·카메라 위치를 잡고, 촬영 뷰에서 렌즈와 프레이밍을 확인한다.
-          카메라 무빙은 컷별로 키프레임을 설정하고, 잡은 구도는 콘티 보드에 저장해 이미지로 출력한다.
-        </p>
-        <figure className="mt-5">
-          <a href="dokkaebi/frameboard/workspace-s06c11.webp" target="_blank" rel="noopener noreferrer"
-            aria-label="프레임보드 S06C11 작업 화면 크게 보기 (새 탭)"
-            className="block overflow-hidden rounded-xl border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-            <img src="dokkaebi/frameboard/workspace-s06c11.webp" width={1800} height={1979} loading="lazy" decoding="async"
-              alt="프레임보드 실제 작업 화면. S06C11 카메라 뷰, 탑뷰 인물 배치, 50mm 렌즈 설정, 기립 무빙 키프레임과 하단 콘티 보드."
-              className="block h-auto w-full" />
-          </a>
-          <figcaption className="mt-2 text-xs leading-6 text-text-muted">S06C11 청장실 재회 · 촬영 뷰, 탑뷰, 카메라 키프레임과 하단 컷 목록 발췌</figcaption>
-        </figure>
-      </section>
     </section>
   );
 }

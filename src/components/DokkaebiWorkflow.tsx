@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const still = (name: string) => "dokkaebi/" + name;
 
@@ -65,6 +65,38 @@ export function ShotWorkflow() {
         <img src={still("s06c11-result-check.jpg")} alt="영상 1.5초 부근, 진영의 정수리가 프레임 상단을 벗어나는 검수 프레임" className="w-full rounded-lg aspect-video object-contain bg-black" loading="lazy"/>
       </article>
       <p className="text-sm text-text-dim leading-7">구다영 · 작품 기획, 컷 연출 방향 및 수정 기준 수립, 결과 검수</p>
+    </section>
+  );
+}
+
+export function BlockingBridge() {
+  const frames = [
+    ["frameboard/s06c11.webp", "프레임보드 콘티", "진영 단독 50mm 미디엄 숏. 아라는 화면 밖 왼쪽에 배치."],
+    ["s06c11-block-start.jpg", "Blender · 기립 전", "소파에 앉은 진영의 높이에 카메라를 맞춤."],
+    ["s06c11-block-rise.jpg", "Blender · 기립 후", "진영이 일어서는 높이에 맞춰 카메라를 올리고 미디엄 숏 유지."],
+  ];
+  return (
+    <section className="pb-8" aria-labelledby="blocking-bridge-title">
+      <p className="text-xs tracking-widest text-accent mb-3">S06C11 · 청장실 재회</p>
+      <h2 id="blocking-bridge-title" className="text-2xl font-semibold mb-3">콘티에서 블로킹으로</h2>
+      <p className="text-sm leading-7 text-text-dim max-w-[760px]">진영이 소파에서 일어나 아라를 바라보는 컷. 콘티에서 렌즈와 시선을 정하고, Blender 블로킹에서 일어나는 동작에 맞춰 카메라가 얼마나 따라 올라가야 하는지 확인.</p>
+      <ol className="grid gap-4 mt-5 md:grid-cols-3">
+        {frames.map(([src, title, note], i) => (
+          <li key={src} className="overflow-hidden rounded-xl border border-border bg-bg-card">
+            <figure>
+              <img src={still(src)} alt={`S06C11 ${title}`} className="block w-full aspect-video object-contain bg-black" />
+              <figcaption className="p-4">
+                <h3 className="text-sm font-semibold"><span aria-hidden="true" className="text-accent mr-2">0{i + 1}</span>{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-text-dim">{note}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-xs leading-6 text-text-muted">프레임보드 이미지는 당시 줄콘티를 바탕으로 재구성. Blender 이미지는 기존 블로킹에서 발췌.</p>
+      <Link to="?menu=workflow" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        같은 컷의 영상 검토본 보기 <ArrowRight size={16} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

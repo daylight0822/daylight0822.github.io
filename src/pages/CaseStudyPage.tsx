@@ -1,6 +1,6 @@
 import DokkaebiFrameboard from "../components/DokkaebiFrameboard";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChasePlanning, ShotWorkflow, WorkflowEntry } from "../components/DokkaebiWorkflow";
+import { BlockingBridge, ChasePlanning, ShotWorkflow, WorkflowEntry } from "../components/DokkaebiWorkflow";
 import { ArrowLeft, ArrowUpRight, Check, Clock3 } from "lucide-react";
 
 const boardShots: Record<string, { src: string; caption: string }> = {
@@ -58,7 +58,7 @@ export default function CaseStudyPage() {
       </section>}
       {active === "overview" && <WorkflowEntry />}
       {active === "workflow" && <ShotWorkflow />}
-      {active === "03" && <ChasePlanning />}
+      {active === "03" && <><BlockingBridge /><ChasePlanning /></>}
       {active === "conti" && <DokkaebiFrameboard />}
       <div key={active}>      {active === "overview" && <>
       <figure className="mb-9"><img src="dokkaebi/ara-night-concept.jpg" alt="기획 단계의 아라 야간 컨셉, 현대 서울과 한국 탈·두루마기 조합" className="w-full max-h-[520px] object-cover rounded-xl border border-border"/><figcaption className="text-xs text-text-muted mt-3 leading-6">초기 채택 컨셉으로 작품의 야간 룩 검토. 최종 영상 프레임이 아니며 백자 수납 방식 등은 이후 변경됨.</figcaption></figure>

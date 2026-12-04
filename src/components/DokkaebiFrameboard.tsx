@@ -6,19 +6,25 @@ import groups from "./dokkaebiFrameboardCuts.json";
 export default function DokkaebiFrameboard() {
   const [groupIndex, setGroupIndex] = useState(0);
   const [cutIndex, setCutIndex] = useState(0);
+  const [panelChoice, setPanelChoice] = useState<{code: string; index: number}>({code:"",index:0});
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const group = groups[groupIndex];
   const cut = group.cuts[cutIndex];
+  const details = cut.panels;
+  const panelIndex = panelChoice.code === cut.code ? panelChoice.index : 0;
+  const shot = details[panelIndex];
   const first = groupIndex === 0 && cutIndex === 0;
   const last = groupIndex === groups.length - 1 && cutIndex === group.cuts.length - 1;
   const total = groups.reduce((n, g) => n + g.cuts.length, 0);
   const position = cutIndex + 1 + groups.slice(0, groupIndex).reduce((n, g) => n + g.cuts.length, 0);
 
   function choose(index: number) {
+    setPanelChoice({code:"",index:0});
     setGroupIndex(index);
     setCutIndex(0);
   }
   function step(delta: number) {
+    setPanelChoice({code:"",index:0});
     const next = cutIndex + delta;
     if (next >= 0 && next < group.cuts.length) setCutIndex(next);
     else if (next < 0 && !first) {
@@ -56,7 +62,7 @@ export default function DokkaebiFrameboard() {
               alt="프레임보드 실제 작업 화면. S06C11 카메라 뷰, 탑뷰 인물 배치, 50mm 렌즈 설정, 기립 무빙 키프레임과 하단 콘티 보드."
               className="block h-auto w-full" />
           </a>
-          <figcaption className="mt-2 text-xs leading-6 text-text-muted">S06C11 청장실 재회 · 촬영 뷰, 탑뷰, 카메라 키프레임과 하단 컷 목록 발췌</figcaption>
+          <figcaption className="mt-2 text-xs leading-6 text-text-muted">S06C11 청장실 재회 · 촬영 뷰, 탑뷰, 카메라 키프레임과 하단 컷 목록 발췌 · 이전 작업 화면</figcaption>
         </figure>
       </section>
       <div aria-label="장면 선택" className="mb-3 flex flex-wrap gap-2">
@@ -90,8 +96,9 @@ export default function DokkaebiFrameboard() {
             const dy = e.clientY - start.y;
             if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
           }} style={{ touchAction: "pan-y" }}>
-          <img key={cut.code} src={`dokkaebi/frameboard/${cut.code.toLowerCase()}.webp`} width={1120} height={630} draggable={false}
-            alt={`${cut.code} ${cut.title} 프레임보드 카메라 구도`} className="block aspect-video w-full select-none bg-black object-contain" />
+          <div key={cut.code} role="img" aria-label={`${cut.code} ${cut.title} · ${shot.label}`}
+            className="block aspect-video w-full select-none bg-black bg-no-repeat"
+            style={{backgroundImage: `url(dokkaebi/frameboard-v05/board-${shot.sheet}.webp)`, backgroundSize:"500% 200%", backgroundPosition:`${shot.col * 25}% ${shot.row * 100}%`}} />
           <figcaption aria-live="polite" aria-atomic="true" className="min-h-28 px-4 py-4 sm:px-6">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-xs font-semibold tracking-wider text-accent">{cut.code}</span>
@@ -99,6 +106,14 @@ export default function DokkaebiFrameboard() {
               <span className="text-xs text-text-muted">{cut.framing} · {cut.lens} mm</span>
             </div>
             <p className="mt-2 text-sm leading-6 text-text-dim">{cut.note}</p>
+            {details.length > 1 && <div aria-label="같은 컷 안의 프레임" className="mt-3">
+              <p className="mb-1 text-xs text-text-muted">한 컷 안의 주요 프레임</p>
+              <div className="flex flex-wrap gap-2">
+                {details.map((p, i) => <button key={p.label} type="button" aria-pressed={i === panelIndex}
+                  className={`${actionStyle} ${i === panelIndex ? "border-accent text-accent" : ""}`}
+                  onClick={() => setPanelChoice({code:cut.code,index:i})}>{p.label}</button>)}
+              </div>
+            </div>}
           </figcaption>
         </figure>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-t border-border px-3 py-3 sm:px-6">
@@ -107,7 +122,7 @@ export default function DokkaebiFrameboard() {
           </button>
           <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <label className="sr-only" htmlFor="frameboard-cut">컷 번호 선택</label>
-            <select id="frameboard-cut" value={cutIndex} onChange={(e) => setCutIndex(Number(e.target.value))}
+            <select id="frameboard-cut" value={cutIndex} onChange={(e) => { setCutIndex(Number(e.target.value)); setPanelChoice({code:"",index:0}); }}
               className="min-h-11 max-w-full rounded-lg border border-border bg-bg-card px-2 text-xs text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
               {group.cuts.map((c, i) => <option key={c.code} value={i}>{c.code}</option>)}
             </select>

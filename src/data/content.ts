@@ -17,12 +17,6 @@ export interface AICinemaItem {
 
 export const aiCinema: AICinemaItem[] = [
   {
-    id: "dokkaebi-00",
-    title: "도깨비",
-    youtubeUrl: "https://youtu.be/dYAOH1_Q948",
-    thumbnail: "/dokkaebi/title-thumbnail.jpg",
-  },
-  {
     id: "ai-1",
     title: "가장 오래된 것",
     youtubeUrl: "https://youtu.be/cNRMXlZoaUQ",

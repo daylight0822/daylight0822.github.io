@@ -11,7 +11,7 @@ export function WorkflowEntry() {
         <div className="p-6 md:p-8 flex flex-col justify-center">
           <p className="text-xs tracking-widest text-accent mb-3">대표 제작 사례 · S06C11</p>
           <h2 className="text-2xl font-semibold mb-3">진영의 기립과 카메라 팔로우</h2>
-          <p className="text-sm leading-7 text-text-dim">줄콘티, 실사 이미지 콘티, Blender 블록아웃, Higgsfield 영상 검토본을 동일 컷 기준으로 비교.</p>
+          <p className="text-sm leading-7 text-text-dim">줄콘티, 실사 이미지 콘티, Blender 블록아웃, Higgsfield 검수 프레임을 같은 컷 기준으로 비교.</p>
           <span className="inline-flex items-center gap-2 mt-4 text-sm text-accent">공정별 자료 보기 <ArrowUpRight size={16}/></span>
         </div>
       </Link>
@@ -54,10 +54,10 @@ export function ShotWorkflow() {
           <p className="mt-4 text-sm text-text-dim leading-7">콘티를 기준으로 더미 인물과 소파 배치. 50mm 카메라로 앉은 높이에서 선 높이까지의 이동과 미디엄 숏 유지를 검토. 해당 컷의 블록아웃을 동작 및 카메라 무빙 참조로 사용.</p>
         </article>
         <article className="rounded-xl border border-border p-5 md:p-6">
-          <CardHeader n="04" title="Higgsfield 영상 검토본"/>
-          <video controls muted playsInline preload="none" poster={still("s06c11-result-poster.jpg")} aria-label="S06C11 Cinema Studio 검토 영상, 6초 무음" className="w-full aspect-video bg-black rounded-lg mt-4"><source src={still("s06c11-cinema-review.mp4")} type="video/mp4"/></video>
+          <CardHeader n="04" title="Higgsfield 검수 프레임"/>
+          <img src={still("s06c11-result-poster.jpg")} alt="청장실에서 일어난 진영의 S06C11 검수 프레임" loading="lazy" className="w-full aspect-video object-contain bg-black rounded-lg mt-4"/>
           <p className="mt-3 text-sm text-text-dim leading-7">Cinema Studio 4.0에 이미지 콘티와 블록아웃을 각각 참조로 적용. 기립 동작, 카메라 상승, 화면 왼쪽으로 향하는 시선 확인.</p>
-          <p className="mt-2 text-xs text-text-muted">기존 영상 발췌 · 6초 · 16:9 · 720p 원본의 경량 무음본</p>
+          <p className="mt-2 text-xs text-text-muted">기립 후 정지 프레임</p>
         </article>
       </div>
       <article className="rounded-xl border border-border px-5 py-5 md:px-7 grid sm:grid-cols-[1fr_230px] gap-4">

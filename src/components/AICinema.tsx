@@ -172,7 +172,7 @@ export default function AICinema() {
           </p>
         </div>
 
-        {/* Featured motion graphics / visual essay */}
+        {/* Featured motion graphics */}
         <article
           id="scroll-loop"
           className="mt-20 md:mt-28 pt-12 md:pt-16 border-t border-border"
@@ -181,7 +181,7 @@ export default function AICinema() {
           <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-8 md:gap-16">
             <div>
               <p className="text-accent text-xs tracking-[3px] uppercase mb-3 font-medium">
-                Motion Graphics / Visual Essay
+                Motion Graphics
               </p>
               <h3 id="scroll-loop-title" className="text-3xl md:text-4xl font-bold tracking-tight text-text mb-4">
                 THE SCROLL LOOP

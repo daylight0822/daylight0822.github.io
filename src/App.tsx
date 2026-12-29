@@ -1,6 +1,5 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import HomePage from "./pages/HomePage";
-import CaseStudyPage from "./pages/CaseStudyPage";
 import WorkDetailPage from "./pages/WorkDetailPage";
 import ScrollToTop from "./components/ScrollToTop";
 import SiteProtection from "./components/SiteProtection";
@@ -13,7 +12,9 @@ function App() {
       <div className="min-h-screen bg-bg">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/case-study" element={<CaseStudyPage />} />
+          {/* Archived project: retain source, redirect its former public routes. */}
+          <Route path="/case-study/*" element={<Navigate to="/" replace />} />
+          <Route path="/dokkaebi/*" element={<Navigate to="/" replace />} />
           <Route path="/works/:workId" element={<WorkDetailPage />} />
         </Routes>
       </div>

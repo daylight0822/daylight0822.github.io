@@ -8,7 +8,6 @@ const navItems = [
   { label: "CAREER", target: "career" },
   { label: "WORKS", target: "works" },
   { label: "AI WORKS", target: "ai-works" },
-  { label: "MOODBOARD", target: "moodboards" },
   { label: "GALLERY", target: "gallery" },
 ];
 
@@ -183,12 +182,6 @@ export default function Navigation() {
               {item.label}
             </button>
           ))}
-          <button
-            onClick={() => navigate("/case-study")}
-            className="text-xs tracking-[0.15em] text-accent border border-accent/30 hover:border-accent hover:bg-accent/5 px-4 py-2 rounded-full font-medium transition-all duration-300"
-          >
-            PRODUCTION
-          </button>
         </div>
 
         {/* Mobile toggle */}
@@ -219,15 +212,6 @@ export default function Navigation() {
                   {item.label}
                 </button>
               ))}
-              <button
-                onClick={() => {
-                  navigate("/case-study");
-                  setMobileOpen(false);
-                }}
-                className="text-left text-sm tracking-[0.15em] text-accent hover:text-accent-dim transition-colors font-medium"
-              >
-                PRODUCTION →
-              </button>
               <div className="flex items-center gap-3">
                 <ThemeToggle theme={theme} onToggle={toggleTheme} size="mobile" />
                 <span className="text-sm tracking-[0.15em] text-text-muted">

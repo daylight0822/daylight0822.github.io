@@ -4,7 +4,6 @@ import Profile from "../components/Profile";
 import Career from "../components/Career";
 import Works from "../components/Works";
 import AICinema from "../components/AICinema";
-import MoodBoards from "../components/MoodBoards";
 import Gallery from "../components/Gallery";
 import Footer from "../components/Footer";
 
@@ -17,7 +16,6 @@ export default function HomePage() {
       <Career />
       <Works />
       <AICinema />
-      <MoodBoards />
       <Gallery />
       <Footer />
     </>

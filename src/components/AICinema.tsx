@@ -171,6 +171,46 @@ export default function AICinema() {
             {aiCinema.length}
           </p>
         </div>
+
+        {/* Featured motion graphics / visual essay */}
+        <article
+          id="scroll-loop"
+          className="mt-20 md:mt-28 pt-12 md:pt-16 border-t border-border"
+          aria-labelledby="scroll-loop-title"
+        >
+          <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-8 md:gap-16">
+            <div>
+              <p className="text-accent text-xs tracking-[3px] uppercase mb-3 font-medium">
+                Motion Graphics / Visual Essay
+              </p>
+              <h3 id="scroll-loop-title" className="text-3xl md:text-4xl font-bold tracking-tight text-text mb-4">
+                THE SCROLL LOOP
+              </h3>
+              <p className="text-text-dim leading-relaxed mb-5">
+                숏폼 시청 습관을 조절하는 법. 무한 스크롤과 자동 재생, 추천 피드가 우리의 시청 습관을 어떻게 만드는지 살펴보는 30초 모션그래픽.
+              </p>
+              <p className="text-text-muted text-xs leading-6 tracking-wider mb-5">
+                2026 · 30초 · 9:16 · 오리지널 음악 및 효과음
+              </p>
+              <p className="text-text-dim text-sm leading-7">
+                이미지 제작과 Python/Pillow 모션 디자인, FFmpeg 후반 작업을 통해 구성했습니다.
+              </p>
+            </div>
+            <figure className="w-full max-w-[320px] mx-auto overflow-hidden rounded-2xl border border-border bg-black aspect-[9/16]">
+              <video
+                src="/motion-graphics/the-scroll-loop.mp4"
+                poster="/motion-graphics/the-scroll-loop-poster.jpg"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="THE SCROLL LOOP · 숏폼 시청 습관을 조절하는 법"
+                className="w-full h-full object-contain"
+              >
+                이 브라우저에서는 동영상 재생을 지원하지 않습니다.
+              </video>
+            </figure>
+          </div>
+        </article>
       </div>
     </section>
   );

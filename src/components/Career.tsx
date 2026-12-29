@@ -9,7 +9,7 @@ export default function Career() {
 
   return (
     <>
-      <section id="career" className="py-32 px-5 md:px-10">
+      <section id="career" className="pt-8 pb-24 px-5 md:px-10">
         <div className="max-w-[1100px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 40 }}

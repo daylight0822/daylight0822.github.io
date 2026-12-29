@@ -2,7 +2,6 @@ import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import WorkDetailPage from "./pages/WorkDetailPage";
 import Navigation from "./components/Navigation";
-import Career from "./components/Career";
 import Works from "./components/Works";
 import AICinema from "./components/AICinema";
 import Gallery from "./components/Gallery";
@@ -21,7 +20,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/profile" replace />} />
             <Route path="/profile" element={<HomePage />} />
-            <Route path="/career" element={<main><Career /></main>} />
+            <Route path="/career" element={<Navigate to="/profile" replace />} />
             <Route path="/works" element={<main><Works /></main>} />
             <Route path="/personal-works" element={<main><AICinema /></main>} />
             <Route path="/gallery" element={<main><Gallery /></main>} />

@@ -39,6 +39,36 @@ const featured = [
   },
 ];
 
+const motionWorks = [
+  {
+    id: "request-timeout",
+    title: "REQUEST TIMEOUT",
+    category: "KINETIC TYPOGRAPHY",
+    description: "HTTP 408 요청 시간 초과를 카운트다운과 타이포그래피로 표현한 영상.",
+    details: "2026 · 12초 · 16:9",
+    src: "/personal-videos/request-timeout.mp4",
+    poster: "/personal-videos/request-timeout-poster.jpg",
+  },
+  {
+    id: "http-404",
+    title: "HTTP 404",
+    category: "MOTION GRAPHICS",
+    description: "복고풍 CRT 화면에서 신호를 탐색하고 끊긴 경로를 마주하는 404 오류 연출.",
+    details: "2026 · 14초 · 4:3",
+    src: "/personal-videos/http-404.mp4",
+    poster: "/personal-videos/http-404-poster.jpg",
+  },
+  {
+    id: "orange-press",
+    title: "ORANGE PRESS",
+    category: "3D PRODUCT MOTION",
+    description: "오렌지 단면의 조립부터 주스 추출과 잔을 채우는 과정까지 Blender로 제작한 3D 영상.",
+    details: "2026 · 18초 · 9:16",
+    src: "/personal-videos/orange-press.mp4",
+    poster: "/personal-videos/orange-press-poster.jpg",
+  },
+];
+
 export default function AICinema() {
   const [playing, setPlaying] = useState<string | null>(null);
   const nativeVideos = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -106,6 +136,47 @@ export default function AICinema() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-20 md:mt-28 pt-12 md:pt-16 border-t border-border">
+          <p className="text-accent text-xs tracking-[3px] uppercase mb-3 font-medium">
+            MOTION DESIGN
+          </p>
+          <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-text mb-9">
+            Motion Graphics
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+            {motionWorks.map((item) => (
+              <article
+                id={item.id}
+                key={item.id}
+                aria-labelledby={item.id + "-title"}
+                className="rounded-xl overflow-hidden border border-border bg-bg-elevated flex flex-col"
+              >
+                <figure className="w-full aspect-[4/3] bg-black">
+                  <video
+                    ref={(node) => { nativeVideos.current[item.id] = node; }}
+                    src={item.src}
+                    poster={item.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    onPlay={() => { pauseNative(item.id); setPlaying(null); }}
+                    aria-label={item.title}
+                    className="w-full h-full object-contain"
+                  >
+                    이 브라우저에서는 동영상 재생을 지원하지 않습니다.
+                  </video>
+                </figure>
+                <div className="p-5 md:p-6 border-t border-border flex flex-col flex-1">
+                  <p className="text-accent text-[10px] tracking-[2px] uppercase mb-3 font-medium">{item.category}</p>
+                  <h4 id={item.id + "-title"} className="text-xl font-bold tracking-tight text-text mb-3">{item.title}</h4>
+                  <p className="text-text-dim text-sm leading-relaxed mb-4">{item.description}</p>
+                  <p className="text-text-muted text-xs leading-6 tracking-wider mt-auto">{item.details}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         {/* The previously published AI clips, now visible together as a grid. */}

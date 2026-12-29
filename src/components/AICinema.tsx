@@ -153,7 +153,7 @@ export default function AICinema() {
                 aria-labelledby={item.id + "-title"}
                 className="rounded-xl overflow-hidden border border-border bg-bg-elevated flex flex-col"
               >
-                <figure className="w-full aspect-[4/3] bg-black">
+                <figure className="relative w-full aspect-[4/3] bg-black overflow-hidden">
                   <video
                     ref={(node) => { nativeVideos.current[item.id] = node; }}
                     src={item.src}
@@ -163,7 +163,7 @@ export default function AICinema() {
                     preload="none"
                     onPlay={() => { pauseNative(item.id); setPlaying(null); }}
                     aria-label={item.title}
-                    className="w-full h-full object-contain"
+                    className="absolute inset-0 block w-full h-full object-contain"
                   >
                     이 브라우저에서는 동영상 재생을 지원하지 않습니다.
                   </video>

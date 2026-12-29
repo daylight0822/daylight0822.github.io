@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
 import { profile } from "../data/content";
-import { ChevronDown } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+    <section className="relative min-h-[420px] md:min-h-[500px] pt-28 pb-16 flex flex-col items-center justify-center overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-bg" />
       <div
@@ -31,7 +30,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight mb-6"
+          className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight mb-6"
           style={{ background: "linear-gradient(135deg, #00e5ff, #ff4081)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
         >
           {profile.name}
@@ -54,23 +53,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-10 flex flex-col items-center gap-2"
-      >
-        <span className="text-text-muted text-xs tracking-[0.3em]">
-          SCROLL
-        </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ChevronDown size={16} className="text-accent/50" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

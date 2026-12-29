@@ -1,8 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import Navigation from "../components/Navigation";
-import Footer from "../components/Footer";
 import { works } from "../data/content";
 
 function getYoutubeEmbedUrl(url: string): string {
@@ -28,26 +26,22 @@ export default function WorkDetailPage() {
 
   if (!work) {
     return (
-      <>
-        <Navigation />
-        <div className="min-h-screen flex items-center justify-center">
-          <p className="text-text-dim">작품을 찾을 수 없습니다.</p>
-        </div>
-      </>
+      <main className="min-h-[60vh] flex flex-col gap-4 items-center justify-center pt-24">
+        <p className="text-text-dim">작품을 찾을 수 없습니다.</p>
+        <button onClick={() => navigate("/works")} className="text-accent text-sm tracking-wider">BACK TO WORKS</button>
+      </main>
     );
   }
 
   return (
-    <>
-      <Navigation />
-      <main className="pt-28 pb-20 px-5 md:px-10">
+    <main className="pt-28 pb-20 px-5 md:px-10">
         <div className="max-w-[900px] mx-auto">
           {/* Back */}
           <motion.button
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4 }}
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/works")}
             className="flex items-center gap-2 text-text-dim hover:text-accent transition-colors mb-10 text-sm tracking-wider"
           >
             <ArrowLeft size={16} />
@@ -135,8 +129,6 @@ export default function WorkDetailPage() {
             </motion.div>
           )}
         </div>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 }

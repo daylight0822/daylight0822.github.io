@@ -3,7 +3,7 @@ import { profile } from "../data/content";
 
 export default function Profile() {
   return (
-    <section id="profile" className="py-32 px-5 md:px-10">
+    <section id="profile" className="pt-12 pb-24 px-5 md:px-10">
       <div className="max-w-[1100px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -38,7 +38,7 @@ export default function Profile() {
 
             <div className="divider-line my-8" />
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
                 { label: "MAJOR", value: "영화 (편집전공)" },
                 { label: "TOOLS", value: "Premiere Pro, After Effects, Figma, Photoshop, Higgsfield, Kling, Nano Banana, ComfyUI, Claude Code" },
@@ -49,7 +49,7 @@ export default function Profile() {
                   <p className="text-accent text-xs tracking-[2px] mb-2 font-medium">
                     {item.label}
                   </p>
-                  <p className="text-text-dim text-sm">{item.value}</p>
+                  <p className="text-text-dim text-sm break-words">{item.value}</p>
                 </div>
               ))}
             </div>

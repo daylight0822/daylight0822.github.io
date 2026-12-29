@@ -7,7 +7,7 @@ const navItems = [
   { label: "PROFILE", target: "profile" },
   { label: "CAREER", target: "career" },
   { label: "WORKS", target: "works" },
-  { label: "AI WORKS", target: "ai-works" },
+  { label: "PERSONAL WORKS", target: "ai-works" },
   { label: "GALLERY", target: "gallery" },
 ];
 

@@ -27,6 +27,10 @@ const featured = [
     src: "/personal-videos/first-leaf.mp4",
     poster: "/personal-videos/first-leaf-poster.jpg",
   },
+
+];
+
+const motionWorks = [
   {
     id: "scroll-loop",
     title: "THE SCROLL LOOP",
@@ -37,13 +41,10 @@ const featured = [
     src: "/motion-graphics/the-scroll-loop.mp4",
     poster: "/motion-graphics/the-scroll-loop-poster.jpg",
   },
-];
-
-const motionWorks = [
   {
     id: "request-timeout",
     title: "REQUEST TIMEOUT",
-    category: "KINETIC TYPOGRAPHY",
+    category: "MOTION GRAPHICS",
     description: "HTTP 408 요청 시간 초과를 카운트다운과 타이포그래피로 표현한 영상.",
     details: "2026 · 12초 · 16:9",
     src: "/personal-videos/request-timeout.mp4",
@@ -61,7 +62,7 @@ const motionWorks = [
   {
     id: "orange-press",
     title: "ORANGE PRESS",
-    category: "3D PRODUCT MOTION",
+    category: "MOTION GRAPHICS",
     description: "오렌지 단면의 조립부터 주스 추출과 잔을 채우는 과정까지 Blender로 제작한 3D 영상.",
     details: "2026 · 18초 · 9:16",
     src: "/personal-videos/orange-press.mp4",
@@ -100,15 +101,15 @@ export default function AICinema() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-7 md:gap-10">
+        <div className="max-w-[840px]">
           {featured.map((item) => (
             <article
               id={item.id}
               key={item.id}
               aria-labelledby={item.id + "-title"}
-              className="border border-border bg-bg-card rounded-2xl overflow-hidden flex flex-col"
+              className="border border-border bg-bg-card rounded-2xl overflow-hidden flex flex-col md:flex-row"
             >
-              <figure className="max-w-[320px] w-full mx-auto bg-black aspect-[9/16]">
+              <figure className="max-w-[320px] w-full mx-auto md:mx-0 md:shrink-0 bg-black aspect-[9/16]">
                 <video
                   ref={(node) => { nativeVideos.current[item.id] = node; }}
                   src={item.src}
@@ -123,7 +124,7 @@ export default function AICinema() {
                   이 브라우저에서는 동영상 재생을 지원하지 않습니다.
                 </video>
               </figure>
-              <div className="p-6 md:p-8 border-t border-border flex flex-col flex-1">
+              <div className="p-6 md:p-8 border-t md:border-t-0 md:border-l border-border flex flex-col flex-1">
                 <p className="text-accent text-xs tracking-[3px] uppercase mb-3 font-medium">
                   {item.category}
                 </p>
@@ -139,13 +140,10 @@ export default function AICinema() {
         </div>
 
         <div className="mt-20 md:mt-28 pt-12 md:pt-16 border-t border-border">
-          <p className="text-accent text-xs tracking-[3px] uppercase mb-3 font-medium">
-            MOTION DESIGN
-          </p>
           <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-text mb-9">
             Motion Graphics
           </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+          <div className="grid sm:grid-cols-2 gap-5 md:gap-7">
             {motionWorks.map((item) => (
               <article
                 id={item.id}
@@ -173,6 +171,7 @@ export default function AICinema() {
                   <h4 id={item.id + "-title"} className="text-xl font-bold tracking-tight text-text mb-3">{item.title}</h4>
                   <p className="text-text-dim text-sm leading-relaxed mb-4">{item.description}</p>
                   <p className="text-text-muted text-xs leading-6 tracking-wider mt-auto">{item.details}</p>
+                  {"process" in item && <p className="text-text-dim text-xs leading-6 mt-3">{item.process}</p>}
                 </div>
               </article>
             ))}
